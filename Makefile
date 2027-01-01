@@ -16,8 +16,11 @@ RELEASE_DMG := $(RELEASE_DIR)/MDView.dmg
 # CFBundleShortVersionString i CFBundleVersion aplikace a rozšíření; roste s každým buildem,
 # takže si Dock a Finder obnoví ikonu i další údaje z cache.
 VERSION := $(shell date +%Y%m%d.%H%M)
+# Rok v copyrightu (O aplikaci) podle roku buildu, ať se nemusí každý rok ručně měnit.
+COPYRIGHT_YEAR := $(shell date +%Y)
 XCODEBUILD = xcodebuild -project MDView.xcodeproj -scheme MDView -derivedDataPath "$(DERIVED)" \
-	-destination 'platform=macOS,arch=arm64' -quiet MARKETING_VERSION=$(VERSION) CURRENT_PROJECT_VERSION=$(VERSION)
+	-destination 'platform=macOS,arch=arm64' -quiet MARKETING_VERSION=$(VERSION) CURRENT_PROJECT_VERSION=$(VERSION) \
+	MDV_COPYRIGHT_YEAR=$(COPYRIGHT_YEAR)
 
 QL_APPEX := Contents/PlugIns/MDViewQuickLook.appex
 
